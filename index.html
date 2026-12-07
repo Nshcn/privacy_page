@@ -45,13 +45,13 @@
     <p>为实现部分功能，我们会与以下服务进行数据交互：</p>
     <ul>
       <li>
-        <strong>腾讯云开发（CloudBase）和火山引擎 Ark</strong>用于生成摘要及关键词。登录后收藏网页可能自动请求摘要。根据摘要模式和网页可访问情况，扩展会通过 CloudBase 将书签 URL、标题、可读取的页面正文和预设标签交给 Ark 处理。您主动使用 AI 关键词扩展时，扩展会通过这些服务处理搜索词。
+        <strong>腾讯云开发（CloudBase）和火山引擎 Ark</strong>用于生成摘要及关键词。登录后收藏网页时，1.0.1 可能发送书签 URL、标题和预设标签生成摘要。您主动选择全文摘要并授予对应网站访问权限后，扩展也会发送可读取的页面正文。1.0.0 测试版在收藏网页时也可能读取并发送可获取的正文。您主动使用 AI 关键词扩展时，扩展会通过这些服务处理搜索词。
       </li>
       <li>
         <strong>CloudBase 同步</strong>在您登录并发起同步时，将所选范围内的书签详情、预设标签或已保存的标签页分组存入与您账号关联的云端记录。
       </li>
       <li><strong>Google 网站图标服务</strong>接收待展示图标的网站域名。域名可能来自书签、历史搜索结果或标签页。</li>
-      <li><strong>书签目标网站</strong>在您发起可访问性检查时接收针对对应书签 URL 的状态请求。</li>
+      <li><strong>书签目标网站</strong>在您发起可访问性检查并授予相应网站权限后，接收针对对应书签 URL 的状态请求。</li>
     </ul>
     <p>除上述明确披露的范围外，我们不会将您的数据出售、用于广告或与任何未披露的第三方共享。</p>
 
@@ -102,9 +102,10 @@
       <ul>
         <li>
           <strong>Tencent CloudBase and Volcengine Ark</strong> process summaries and keywords.
-          Saving a bookmark while signed in may automatically request a summary. Depending on
-          your summary mode and page availability, the extension sends the bookmark URL, title,
-          readable page text, and predefined tags through CloudBase to Ark. When you request AI
+          In version 1.0.1, saving a bookmark while signed in may send the bookmark URL, title, and predefined tags
+          through CloudBase to Ark for a summary. The extension also sends readable page text
+          when you request a full-content summary and grant access to the selected site. The 1.0.0 beta
+          may also read and send available page text when you save a bookmark. When you request AI
           query expansion, these services process your search terms.
         </li>
         <li>
@@ -117,7 +118,7 @@
         </li>
         <li>
           <strong>Bookmarked websites</strong> receive a status request to the bookmark URL when
-          you run an accessibility check.
+          you run an accessibility check and grant access to the corresponding sites.
         </li>
       </ul>
       <p>
